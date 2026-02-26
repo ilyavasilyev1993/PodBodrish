@@ -1,0 +1,129 @@
+/* ===== Fade-in при появлении ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Анимация карточек ===== */
+.store-card {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: cardAppear 0.4s ease forwards;
+}
+
+.store-card:nth-child(1) { animation-delay: 0.05s; }
+.store-card:nth-child(2) { animation-delay: 0.1s; }
+.store-card:nth-child(3) { animation-delay: 0.15s; }
+.store-card:nth-child(4) { animation-delay: 0.2s; }
+.store-card:nth-child(5) { animation-delay: 0.25s; }
+.store-card:nth-child(6) { animation-delay: 0.3s; }
+.store-card:nth-child(7) { animation-delay: 0.35s; }
+.store-card:nth-child(8) { animation-delay: 0.4s; }
+.store-card:nth-child(9) { animation-delay: 0.45s; }
+
+@keyframes cardAppear {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Пульсация кнопки геолокации ===== */
+.btn-geo:active {
+  animation: geoPress 0.3s ease;
+}
+
+@keyframes geoPress {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+/* ===== Успешное оформление заказа ===== */
+.success-message.show {
+  animation: successPop 0.5s ease;
+}
+
+@keyframes successPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.success-icon {
+  animation: successCheck 0.6s ease 0.3s both;
+}
+
+@keyframes successCheck {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ===== Shimmer для загрузки ===== */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-card) 25%,
+    var(--bg-card-hover) 50%,
+    var(--bg-card) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ===== Лёгкий bounce для badge ===== */
+.stock-badge {
+  animation: badgePop 0.3s ease 0.5s both;
+}
+
+@keyframes badgePop {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ===== Плавное появление фильтров ===== */
+.filter-btn {
+  transition: all var(--transition), transform 0.2s ease;
+}
+
+.filter-btn:active {
+  transform: scale(0.96);
+}
+
+/* ===== Hover-glow для карточек ===== */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(118, 255, 3, 0); }
+  50% { box-shadow: 0 0 20px rgba(118, 255, 3, 0.1); }
+}
+
+.store-card:hover {
+  animation: none;
+}

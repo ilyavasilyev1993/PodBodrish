@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Стать партнёром — Бодришь</title>
+  <meta name="description" content="Добавьте свою точку продаж напитка «Бодришь» на нашу карту.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">Б</div>
+        <span>Бодришь</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="index.html">Точки продаж</a>
+        <a href="order.html">Заказать</a>
+        <a href="partner.html" class="active">Партнёрам</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <main>
+    <section class="page-section container">
+      <h1 class="page-title fade-in">Станьте партнёром</h1>
+      <p class="page-subtitle fade-in">Добавьте свою точку продаж «Бодришь» на карту — привлекайте новых клиентов</p>
+
+      <div class="partner-form">
+        <!-- Инфо-блок -->
+        <div class="partner-info fade-in">
+          <h3>Как это работает?</h3>
+          <p>Заполните форму ниже — ваша точка моментально появится на карте. Покупатели смогут найти вас через поиск по городу или по геолокации.</p>
+        </div>
+
+        <!-- Форма -->
+        <div class="order-form fade-in" id="partnerFormBlock">
+          <h3 class="form-title">Данные точки продаж</h3>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="partnerName">Название магазина / точки</label>
+              <input type="text" id="partnerName" placeholder='Например: Магазин «Энергия»'>
+            </div>
+            <div class="form-group">
+              <label for="partnerCity">Город</label>
+              <input type="text" id="partnerCity" placeholder="Махачкала">
+            </div>
+            <div class="form-group">
+              <label for="partnerRegion">Регион</label>
+              <input type="text" id="partnerRegion" placeholder="Дагестан">
+            </div>
+            <div class="form-group full-width">
+              <label for="partnerAddress">Адрес</label>
+              <input type="text" id="partnerAddress" placeholder="ул. Ленина, 1">
+            </div>
+            <div class="form-group">
+              <label for="partnerPhone">Телефон</label>
+              <input type="tel" id="partnerPhone" placeholder="+7 (___) ___-__-__">
+            </div>
+            <div class="form-group">
+              <label for="partnerHours">Режим работы</label>
+              <input type="text" id="partnerHours" placeholder="09:00–21:00">
+            </div>
+          </div>
+
+          <button class="btn btn-primary mt-20" id="submitPartner" style="width:100%">
+            Добавить точку на карту
+          </button>
+        </div>
+
+        <!-- Успех -->
+        <div class="success-message" id="partnerSuccess">
+          <div class="success-icon">✅</div>
+          <h3>Точка добавлена!</h3>
+          <p>Ваш магазин теперь отображается на карте. Покупатели смогут найти вас.</p>
+          <a href="index.html" class="btn btn-primary mt-20">Посмотреть на карте</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Футер -->
+  <footer class="footer">
+    <div class="container">
+      &copy; 2026 «Бодришь» — энергия в каждом глотке
+    </div>
+  </footer>
+
+  <div class="demo-watermark">DEMO</div>
+
+  <script src="js/partner.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
