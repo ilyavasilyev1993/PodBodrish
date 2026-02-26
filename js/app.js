@@ -195,6 +195,13 @@ async function initMainPage() {
         </div>
       </div>
     `).join('');
+
+    // Запуск анимации появления карточек
+    requestAnimationFrame(() => {
+      storesGrid.querySelectorAll('.store-card').forEach(card => {
+        card.classList.add('appeared');
+      });
+    });
   }
 }
 

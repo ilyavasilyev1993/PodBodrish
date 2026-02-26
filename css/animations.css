@@ -1,4 +1,4 @@
-/* ===== Fade-in при появлении ===== */
+/* ===== Fade-in при появлении (IntersectionObserver) ===== */
 .fade-in {
   opacity: 0;
   transform: translateY(20px);
@@ -10,39 +10,47 @@
   transform: translateY(0);
 }
 
-/* ===== Анимация карточек ===== */
+/* ===== Анимация карточек — через класс, не через animation ===== */
 .store-card {
   opacity: 0;
-  transform: translateY(16px);
-  animation: cardAppear 0.4s ease forwards;
+  transform: translateY(18px);
+  transition: opacity 0.4s ease, transform 0.4s ease,
+              border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
 }
 
-.store-card:nth-child(1) { animation-delay: 0.05s; }
-.store-card:nth-child(2) { animation-delay: 0.1s; }
-.store-card:nth-child(3) { animation-delay: 0.15s; }
-.store-card:nth-child(4) { animation-delay: 0.2s; }
-.store-card:nth-child(5) { animation-delay: 0.25s; }
-.store-card:nth-child(6) { animation-delay: 0.3s; }
-.store-card:nth-child(7) { animation-delay: 0.35s; }
-.store-card:nth-child(8) { animation-delay: 0.4s; }
-.store-card:nth-child(9) { animation-delay: 0.45s; }
+.store-card.appeared {
+  opacity: 1;
+  transform: translateY(0);
+}
 
-@keyframes cardAppear {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Stagger-задержки для первых 12 карточек */
+.store-card:nth-child(1)  { transition-delay: 0.03s; }
+.store-card:nth-child(2)  { transition-delay: 0.06s; }
+.store-card:nth-child(3)  { transition-delay: 0.09s; }
+.store-card:nth-child(4)  { transition-delay: 0.12s; }
+.store-card:nth-child(5)  { transition-delay: 0.15s; }
+.store-card:nth-child(6)  { transition-delay: 0.18s; }
+.store-card:nth-child(7)  { transition-delay: 0.21s; }
+.store-card:nth-child(8)  { transition-delay: 0.24s; }
+.store-card:nth-child(9)  { transition-delay: 0.27s; }
+.store-card:nth-child(10) { transition-delay: 0.30s; }
+.store-card:nth-child(11) { transition-delay: 0.33s; }
+.store-card:nth-child(12) { transition-delay: 0.36s; }
+
+/* Hover-подъём (только для уже видимых) */
+.store-card.appeared:hover {
+  transform: translateY(-3px);
+  border-color: rgba(118, 255, 3, 0.25);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 16px rgba(118, 255, 3, 0.08);
 }
 
 /* ===== Пульсация кнопки геолокации ===== */
-.btn-geo:active {
-  animation: geoPress 0.3s ease;
+.btn-geo {
+  transition: all 0.3s ease, transform 0.2s ease;
 }
 
-@keyframes geoPress {
-  0% { transform: scale(1); }
-  50% { transform: scale(0.95); }
-  100% { transform: scale(1); }
+.btn-geo:active {
+  transform: scale(0.93);
 }
 
 /* ===== Успешное оформление заказа ===== */
@@ -64,7 +72,7 @@
   }
 }
 
-.success-icon {
+.success-message.show .success-icon {
   animation: successCheck 0.6s ease 0.3s both;
 }
 
@@ -99,31 +107,20 @@
   100% { background-position: -200% 0; }
 }
 
-/* ===== Лёгкий bounce для badge ===== */
-.stock-badge {
-  animation: badgePop 0.3s ease 0.5s both;
-}
-
-@keyframes badgePop {
-  0% { transform: scale(0.8); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
-}
-
-/* ===== Плавное появление фильтров ===== */
+/* ===== Фильтры ===== */
 .filter-btn {
-  transition: all var(--transition), transform 0.2s ease;
+  transition: all 0.3s ease, transform 0.15s ease;
 }
 
 .filter-btn:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
 }
 
-/* ===== Hover-glow для карточек ===== */
-@keyframes glowPulse {
-  0%, 100% { box-shadow: 0 0 0 rgba(118, 255, 3, 0); }
-  50% { box-shadow: 0 0 20px rgba(118, 255, 3, 0.1); }
+/* ===== Hover-эффект полоски на карточке ===== */
+.store-card::before {
+  transition: opacity 0.3s ease;
 }
 
-.store-card:hover {
-  animation: none;
+.store-card.appeared:hover::before {
+  opacity: 1;
 }
